@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Array Search Program</title>
+    </head>
+<body>
+
+    <h1>Add a Value to your Array</h1>
+
+    <input type="text" id="inputValue">
+    <button onclick="addValue()">Save</button>
+
+    <hr>
+    <h1>Search for Input</h1>
+    <input type="text" id="searchInput">
+    <button onclick="searchValue()">Search</button>
+    <hr>
+    <h3>Result here</h3>
+    <div id="result"></div>
+    <script>
+        let numbers = [];
+        function addValue() {
+            let input = document.getElementById("inputValue");
+            let value = input.value;
+            if (value === "") {
+                alert("Please enter a value.");
+                return;
+            }
+            numbers.push(value);
+            input.value = "";
+            input.focus();
+        }
+
+        function searchValue() {
+            let input = document.getElementById("searchInput");
+            let value = input.value;
+
+            if (value === "") {
+                alert("Please enter a value to search.");
+                return;
+            }
+            let found = false;
+            let result = "";
+            for (let i = 0; i < numbers.length; i++) {
+                if (numbers[i] === value) {
+                    result += "Value " + value +
+                    " found at index " + i + "<br>";
+                    found = true;
+                }
+            }
+            if (found === false) {
+                result = "Value " + value +
+                    " does not exist in the array.";
+            }
+            document.getElementById("result").innerHTML = result;
+        }
+</script>
+</body>
+</html>
